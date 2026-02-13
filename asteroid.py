@@ -1,7 +1,7 @@
 import pygame
 import random
 from circleshape import CircleShape
-from constants import ASTEROID_MIN_RADIUS
+from constants import *
 from logger import log_event
 
 
@@ -10,10 +10,21 @@ class Asteroid(CircleShape):
         super().__init__(x, y, radius)
 
     def draw(self, screen):
-        pygame.draw.circle(screen, "white", self.position, self.radius, 2)
+            pygame.draw.circle(screen, ASTEROID_COLOR, self.position, self.radius, LINE_WIDTH)
 
     def update(self, dt):
         self.position += (self.velocity * dt)
+
+        # Asteroid Wrap
+        if self.position.x > SCREEN_WIDTH + self.radius:
+            self.position.x = -self.radius
+        elif self.position.x < -self.radius:
+            self.position.x = SCREEN_WIDTH + self.radius
+
+        if self.position.y > SCREEN_HEIGHT + self.radius:
+            self.position.y = -self.radius
+        elif self.position.y < -self.radius:
+            self.position.y = SCREEN_HEIGHT + self.radius
 
     def split(self):
         # 1. Kill the current asteroid regardless of size
